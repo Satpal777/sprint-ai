@@ -1,0 +1,386 @@
+{
+  "timestamp": "2026-08-15T18:27:07.793Z",
+  "modelName": "mock-gemini-model",
+  "metrics": {
+    "totalCases": 10,
+    "passedCases": 10,
+    "failedCases": 0,
+    "passRatePercent": 100,
+    "avgLatencyMs": 7,
+    "avgLoopsPerTask": 2.1,
+    "avgToolCallsPerTask": 1,
+    "toolSelectionAccuracyPercent": 100,
+    "schemaCompliancePercent": 100,
+    "categoryMetrics": {
+      "tool-calling": {
+        "total": 4,
+        "passed": 4,
+        "passRatePercent": 100,
+        "avgLatencyMs": 12
+      },
+      "multi-step": {
+        "total": 1,
+        "passed": 1,
+        "passRatePercent": 100,
+        "avgLatencyMs": 4
+      },
+      "math": {
+        "total": 1,
+        "passed": 1,
+        "passRatePercent": 100,
+        "avgLatencyMs": 4
+      },
+      "no-tool": {
+        "total": 1,
+        "passed": 1,
+        "passRatePercent": 100,
+        "avgLatencyMs": 2
+      },
+      "context-memory": {
+        "total": 1,
+        "passed": 1,
+        "passRatePercent": 100,
+        "avgLatencyMs": 10
+      },
+      "schema-compliance": {
+        "total": 1,
+        "passed": 1,
+        "passRatePercent": 100,
+        "avgLatencyMs": 3
+      },
+      "edge-cases": {
+        "total": 1,
+        "passed": 1,
+        "passRatePercent": 100,
+        "avgLatencyMs": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "caseId": "EVAL-001",
+      "caseName": "Basic Math Tool Invocation",
+      "category": "tool-calling",
+      "passed": true,
+      "score": 1,
+      "durationMs": 38,
+      "totalLoops": 2,
+      "toolsCalled": [
+        {
+          "name": "calculator",
+          "input": {
+            "expression": "144 / 12"
+          },
+          "output": {
+            "expression": "144 / 12",
+            "result": 12
+          },
+          "durationMs": 0
+        }
+      ],
+      "schemaErrorsCount": 0,
+      "finalOutput": "144 divided by 12 equals 12.",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: [calculator]",
+        "Output contains expected substring: \"12\"",
+        "Completed within max loop limit (2 <= 3).",
+        "Zero schema validation errors."
+      ]
+    },
+    {
+      "caseId": "EVAL-002",
+      "caseName": "Weather City Query",
+      "category": "tool-calling",
+      "passed": true,
+      "score": 1,
+      "durationMs": 2,
+      "totalLoops": 2,
+      "toolsCalled": [
+        {
+          "name": "get_weather",
+          "input": {
+            "city": "Tokyo"
+          },
+          "output": {
+            "city": "Tokyo",
+            "report": "22°C, Sunny"
+          },
+          "durationMs": 0
+        }
+      ],
+      "schemaErrorsCount": 0,
+      "finalOutput": "The current weather in Tokyo is 22°C, Sunny.",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: [get_weather]",
+        "Output contains expected substring: \"Tokyo\"",
+        "Output contains expected substring: \"22°C\"",
+        "Completed within max loop limit (2 <= 3).",
+        "Zero schema validation errors."
+      ]
+    },
+    {
+      "caseId": "EVAL-003",
+      "caseName": "Multi-Tool Sequential Execution",
+      "category": "multi-step",
+      "passed": true,
+      "score": 1,
+      "durationMs": 4,
+      "totalLoops": 3,
+      "toolsCalled": [
+        {
+          "name": "calculator",
+          "input": {
+            "expression": "25 * 4"
+          },
+          "output": {
+            "expression": "25 * 4",
+            "result": 100
+          },
+          "durationMs": 0
+        },
+        {
+          "name": "get_weather",
+          "input": {
+            "city": "London"
+          },
+          "output": {
+            "city": "London",
+            "report": "15°C, Rainy"
+          },
+          "durationMs": 0
+        }
+      ],
+      "schemaErrorsCount": 0,
+      "finalOutput": "25 * 4 is 100, and the weather in London is 15°C, Rainy.",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: [calculator, get_weather]",
+        "Output contains expected substring: \"100\"",
+        "Output contains expected substring: \"London\"",
+        "Completed within max loop limit (3 <= 5).",
+        "Zero schema validation errors."
+      ]
+    },
+    {
+      "caseId": "EVAL-004",
+      "caseName": "Complex Math Formula",
+      "category": "math",
+      "passed": true,
+      "score": 1,
+      "durationMs": 4,
+      "totalLoops": 2,
+      "toolsCalled": [
+        {
+          "name": "calculator",
+          "input": {
+            "expression": "(200 - 50) * 3 / 5"
+          },
+          "output": {
+            "expression": "(200 - 50) * 3 / 5",
+            "result": 90
+          },
+          "durationMs": 0
+        }
+      ],
+      "schemaErrorsCount": 0,
+      "finalOutput": "The value is 90.",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: [calculator]",
+        "Output contains expected substring: \"90\"",
+        "Completed within max loop limit (2 <= 3).",
+        "Zero schema validation errors."
+      ]
+    },
+    {
+      "caseId": "EVAL-005",
+      "caseName": "Direct General Knowledge (No Tools)",
+      "category": "no-tool",
+      "passed": true,
+      "score": 1,
+      "durationMs": 2,
+      "totalLoops": 1,
+      "toolsCalled": [],
+      "schemaErrorsCount": 0,
+      "finalOutput": "The capital city of France is Paris.",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: []",
+        "Output contains expected substring: \"Paris\"",
+        "Completed within max loop limit (1 <= 2).",
+        "Zero schema validation errors."
+      ]
+    },
+    {
+      "caseId": "EVAL-006",
+      "caseName": "Multi-turn Context Memory",
+      "category": "context-memory",
+      "passed": true,
+      "score": 1,
+      "durationMs": 10,
+      "totalLoops": 4,
+      "toolsCalled": [
+        {
+          "name": "calculator",
+          "input": {
+            "expression": "50 + 70"
+          },
+          "output": {
+            "expression": "50 + 70",
+            "result": 120
+          },
+          "durationMs": 0
+        },
+        {
+          "name": "calculator",
+          "input": {
+            "expression": "120 * 3"
+          },
+          "output": {
+            "expression": "120 * 3",
+            "result": 360
+          },
+          "durationMs": 0
+        }
+      ],
+      "schemaErrorsCount": 0,
+      "finalOutput": "The final result is 360.",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: [calculator]",
+        "Output contains expected substring: \"360\"",
+        "Completed within max loop limit (4 <= 6).",
+        "Zero schema validation errors."
+      ]
+    },
+    {
+      "caseId": "EVAL-007",
+      "caseName": "Custom Graph DB Node Lookup",
+      "category": "tool-calling",
+      "passed": true,
+      "score": 1,
+      "durationMs": 5,
+      "totalLoops": 2,
+      "toolsCalled": [
+        {
+          "name": "graph_find_node",
+          "input": {
+            "nodeId": "user_99"
+          },
+          "output": {
+            "nodeId": "user_99",
+            "label": "User",
+            "name": "Alice",
+            "connectionsCount": 14
+          },
+          "durationMs": 0
+        }
+      ],
+      "schemaErrorsCount": 0,
+      "finalOutput": "Found User node Alice (ID: user_99).",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: [graph_find_node]",
+        "Tool \"graph_find_node\" received expected valid inputs.",
+        "Output contains expected substring: \"Alice\"",
+        "Output contains expected substring: \"User\"",
+        "Completed within max loop limit (2 <= 4).",
+        "Zero schema validation errors."
+      ]
+    },
+    {
+      "caseId": "EVAL-008",
+      "caseName": "Strict Zod Input Schema Validation",
+      "category": "schema-compliance",
+      "passed": true,
+      "score": 1,
+      "durationMs": 3,
+      "totalLoops": 2,
+      "toolsCalled": [
+        {
+          "name": "graph_create_node",
+          "input": {
+            "label": "Person",
+            "name": "Bob",
+            "age": 30
+          },
+          "output": {
+            "status": "created",
+            "id": "node_102",
+            "label": "Person",
+            "name": "Bob",
+            "age": 30
+          },
+          "durationMs": 0
+        }
+      ],
+      "schemaErrorsCount": 0,
+      "finalOutput": "Successfully created node_102 for Bob.",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: [graph_create_node]",
+        "Tool \"graph_create_node\" received expected valid inputs.",
+        "Output contains expected substring: \"created\"",
+        "Output contains expected substring: \"node_102\"",
+        "Completed within max loop limit (2 <= 4).",
+        "Zero schema validation errors."
+      ]
+    },
+    {
+      "caseId": "EVAL-009",
+      "caseName": "Graceful Missing Tool Fallback",
+      "category": "edge-cases",
+      "passed": true,
+      "score": 1,
+      "durationMs": 1,
+      "totalLoops": 1,
+      "toolsCalled": [],
+      "schemaErrorsCount": 0,
+      "finalOutput": "I cannot send an email because I do not have an email tool.",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: []",
+        "Custom assertion function passed.",
+        "Completed within max loop limit (1 <= 3).",
+        "Zero schema validation errors."
+      ]
+    },
+    {
+      "caseId": "EVAL-010",
+      "caseName": "Unit Conversion Tool",
+      "category": "tool-calling",
+      "passed": true,
+      "score": 1,
+      "durationMs": 4,
+      "totalLoops": 2,
+      "toolsCalled": [
+        {
+          "name": "temperature_converter",
+          "input": {
+            "value": 100,
+            "fromUnit": "C",
+            "toUnit": "F"
+          },
+          "output": {
+            "value": 100,
+            "fromUnit": "C",
+            "toUnit": "F",
+            "result": 212
+          },
+          "durationMs": 0
+        }
+      ],
+      "schemaErrorsCount": 0,
+      "finalOutput": "100 Celsius is 212 Fahrenheit.",
+      "failureReasons": [],
+      "passedAssertions": [
+        "Correctly invoked expected tools: [temperature_converter]",
+        "Output contains expected substring: \"212\"",
+        "Completed within max loop limit (2 <= 4).",
+        "Zero schema validation errors."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "graphdb",
+  "version": "1.0.0",
+  "description": "Autonomous Agent Builder SDK & Interactive CLI",
+  "main": "dist/index.js",
+  "bin": {
+    "sprint": "./dist/index.js",
+    "agent-builder": "./dist/index.js"
+  },
+  "scripts": {
+    "sprint": "tsx src/index.ts",
+    "start": "tsx src/index.ts",
+    "cli": "tsx src/index.ts",
+    "start:prod": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "evals": "tsx src/evals/run.ts --mock",
+    "evals:live": "tsx src/evals/run.ts"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "agent-builder",
+    "cli",
+    "zod",
+    "gemini",
+    "sprint"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.11.0",
+      "onFail": "download"
+    }
+  },
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.44",
+    "@clack/prompts": "^1.7.0",
+    "ai": "^7.0.65",
+    "dotenv": "^17.4.2",
+    "zod": "^4.4.3"
+  }
+}
